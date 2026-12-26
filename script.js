@@ -238,7 +238,7 @@ if (fnCanvas && fnCtx) {
     if (!isPlaying) return;
 
     // สุ่มจำนวนผลไม้ต่อรอบ 1 ถึง 4 ลูก
-    const count = Math.floor(Math.random() * 4) + 1;
+    const count = Math.floor(Math.random() * 2) + 1; //444
 
     for (let i = 0; i < count; i++) {
       const isBomb = Math.random() < 0.16;
