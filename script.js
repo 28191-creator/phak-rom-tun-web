@@ -295,7 +295,7 @@ if (fnCanvas && fnCtx) {
     fnOverlay.classList.add('hidden');
     clearInterval(spawnTimer);
     spawnFruit();
-    spawnTimer = setInterval(spawnFruit, 1500); // ปล่อยผลไม้ทุก 1.35 วินาที
+    spawnTimer = setInterval(spawnFruit, 1000); // ปล่อยผลไม้ทุก 1.35 วินาที
     if (!animId) loop();
   }
 
@@ -363,7 +363,7 @@ if (fnCanvas && fnCtx) {
       if (f.sliced) return;
       f.x += f.vx;
       f.y += f.vy;
-      f.vy += 0.08; // ลดแรงโน้มถ่วงให้ลอยช้าลง
+      f.vy += 0.1; // ลดแรงโน้มถ่วงให้ลอยช้าลง
       fnCtx.fillText(f.emoji, f.x, f.y);
     });
     fruits = fruits.filter(f => !f.sliced && f.y < fnCanvas.height + 60);
