@@ -19,139 +19,312 @@
   <!-- แถบ Progress ด้านบนสุด -->
   <div class="progress-bar" id="progressBar"></div>
 
-  <!-- Navbar สไตล์ Floating Pill แบบ Shadcn -->
+  <!-- Navbar -->
   <header class="header" id="header">
-    <nav class="nav-pill">
+    <div class="container nav-inner">
       <a href="#home" class="brand">
         <img src="logo.png" alt="โลโก้พรรครอม พร้อมรัก" class="brand-logo" onerror="this.style.display='none'" />
-        <span class="brand-name">พรรครอม</span>
-        <span class="brand-badge">T.U.N.</span>
+        <div class="brand-text">
+          <span class="brand-name">พรรครอม พร้อมรัก</span>
+          <span class="brand-sub">@phak_rom.tun • T.U.N.</span>
+        </div>
       </a>
 
       <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู">
+        <span></span>
         <span></span>
         <span></span>
       </button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#countdown">วันเลือกตั้ง</a></li>
         <li><a href="#policies">นโยบาย 7 ข้อ</a></li>
-        <li><a href="#vote">วันเลือกตั้ง</a></li>
         <li>
           <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="nav-cta">
             ติดตาม IG ↗
           </a>
         </li>
       </ul>
-    </nav>
+    </div>
   </header>
 
-  <!-- Hero Section (สไตล์ Shadcn Space Modern Clean) -->
-  <section class="hero" id="home">
-    <!-- ลวดลายตารางพื้นหลังแบบ Subtle Grid -->
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-
-    <div class="container hero-container">
-      <!-- Announcement Pill -->
-      <a href="#vote" class="announcement-pill">
-        <span class="pill-dot"></span>
-        <span>เลือกตั้งสภานักเรียน T.U.N. • 20 มกราคม 2027</span>
-        <span class="pill-arrow">→</span>
-      </a>
-
-      <!-- Heading -->
-      <h1 class="hero-title">
-        พรรครอม <span class="text-gradient">พร้อมรัก</span><br />
-        พร้อมรับใช้ชาวเตรียมน้อมฯ
-      </h1>
-
-      <p class="hero-desc">
-        ขับเคลื่อนโรงเรียนเตรียมอุดมศึกษาน้อมเกล้าด้วยความใส่ใจ ผ่าน 7 นโยบายที่ทำได้จริง
-        สานต่อสิ่งดีๆ สร้างความสุขทุกวันศุกร์ และยกระดับการสื่อสารเพื่อนักเรียนทุกคน
-      </p>
-
-      <!-- CTA Buttons -->
-      <div class="hero-actions">
-        <a href="#policies" class="btn btn-primary">
-          ดูนโยบายทั้งหมด (7 ข้อ)
-        </a>
-        <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-secondary">
-          <img src="logo.png" alt="" class="btn-mini-logo" onerror="this.style.display='none'" />
-          @phak_rom.tun
-        </a>
-      </div>
-
-      <!-- Showcase Preview Card (เหมือนกรอบ Hero Preview ของ Shadcn) -->
-      <div class="showcase-frame">
-        <div class="showcase-topbar">
-          <div class="window-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="window-url">phak-rom-tun.pages.dev</div>
-          <div class="window-status">
-            <span class="status-dot"></span> Live Countdown
-          </div>
-        </div>
-
-        <div class="showcase-body">
-          <div class="showcase-brand">
-            <div class="hero-logo-ring">
-              <img src="logo.png" alt="โลโก้พรรครอม พร้อมรัก" class="hero-logo" onerror="this.parentElement.style.display='none'" />
-            </div>
-            <div>
-              <h3>Don't miss the vote!!</h3>
-              <p>นับถอยหลังสู่วันเลือกตั้ง • 20 January 2027</p>
-            </div>
-          </div>
-
-          <div class="countdown-grid">
-            <div class="time-cell">
-              <span class="time-num" id="days">00</span>
-              <span class="time-label">วัน</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-num" id="hours">00</span>
-              <span class="time-label">ชั่วโมง</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-num" id="minutes">00</span>
-              <span class="time-label">นาที</span>
-            </div>
-            <div class="time-cell">
-              <span class="time-num" id="seconds">00</span>
-              <span class="time-label">วินาที</span>
-            </div>
+  <!-- ===== FULL-WIDTH HERO CAROUSEL (อยู่บนสุด + เลื่อนเอง) ===== -->
+  <section class="hero-carousel" id="home" aria-label="แบนเนอร์ประชาสัมพันธ์">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- สไลด์ที่ 1 -->
+      <div class="carousel-slide">
+        <img src="imag1.png" alt="โปสเตอร์รวมนโยบายพรรครอม พร้อมรัก" />
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="slide-tag">เลือกตั้งสภานักเรียน T.U.N. • 20 ม.ค. 2027</span>
+          <h1>พรรครอม <span class="text-rose">พร้อมรัก</span></h1>
+          <p>พร้อมรับใช้ ใส่ใจนักเรียนเตรียมน้อมฯ ทุกคน ผ่าน 7 นโยบายที่ทำได้จริง</p>
+          <div class="slide-actions">
+            <a href="#policies" class="btn btn-rose">ดูนโยบายทั้ง 7 ข้อ</a>
+            <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-outline-light">ติดตาม IG พรรค</a>
           </div>
         </div>
       </div>
 
-      <!-- Quick Stats Row -->
-      <div class="stats-row">
-        <div class="stat">
-          <strong>07</strong>
-          <span>นโยบายที่ทำได้จริง</span>
+      <!-- สไลด์ที่ 2 -->
+      <div class="carousel-slide">
+        <img src="imag2.png" alt="หมวดทั่วไป" />
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="slide-tag">หมวดทั่วไป • ข้อ 1–3</span>
+          <h2>สานต่อสิ่งดีๆ เพื่อโรงเรียนของเรา</h2>
+          <p>ค่ายจิตอาสา รับบริจาคสิ่งของ และดูแลสุขอนามัยในห้องน้ำหญิง</p>
+          <div class="slide-actions">
+            <a href="#policies" class="btn btn-rose">อ่านรายละเอียด</a>
+          </div>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <strong>03</strong>
-          <span>หมวดหลักเพื่อนักเรียน</span>
+      </div>
+
+      <!-- สไลด์ที่ 3 -->
+      <div class="carousel-slide">
+        <img src="imag3.png" alt="หมวดกิจกรรม" />
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="slide-tag">หมวดกิจกรรม • ข้อ 4–5</span>
+          <h2>ศุกร์ เป็น สุข & สานต่อเตรียมโดด</h2>
+          <p>เติมสีสันด้วยโฟล์คซองทุกวันศุกร์ และกิจกรรมพิเศษในแต่ละเดือน</p>
+          <div class="slide-actions">
+            <a href="#policies" class="btn btn-rose">ดูหมวดกิจกรรม</a>
+          </div>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <strong>20 ม.ค. 69/27</strong>
-          <span>ออกมาใช้สิทธิ์เลือกตั้ง</span>
+      </div>
+
+      <!-- สไลด์ที่ 4 -->
+      <div class="carousel-slide">
+        <img src="imag4.png" alt="หมวดประชาสัมพันธ์" />
+        <div class="slide-overlay"></div>
+        <div class="container slide-content">
+          <span class="slide-tag">หมวดประชาสัมพันธ์ • ข้อ 6–7</span>
+          <h2>ข่าวสารรวดเร็ว เข้าถึงง่าย</h2>
+          <p>อัปเดตทุกเรื่องสำคัญผ่าน LINE OpenChat และแอป TUN Message</p>
+          <div class="slide-actions">
+            <a href="#policies" class="btn btn-rose">ดูหมวดประชาสัมพันธ์</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ปุ่มเลื่อนซ้าย-ขวา -->
+    <button class="carousel-btn prev" id="prevBtn" aria-label="รูปก่อนหน้า">‹</button>
+    <button class="carousel-btn next" id="nextBtn" aria-label="รูปถัดไป">›</button>
+
+    <!-- จุดบอกตำแหน่งสไลด์ -->
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <!-- ===== COUNTDOWN & QUICK INFO STRIP ===== -->
+  <section class="countdown-strip" id="countdown">
+    <div class="container strip-inner">
+      <div class="strip-brand">
+        <img src="logo.png" alt="โลโก้พรรครอม พร้อมรัก" class="strip-logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="strip-kicker">DON'T MISS THE VOTE!!</span>
+          <h2>20 มกราคม 2027</h2>
+          <p>โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า (T.U.N. School)</p>
+        </div>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="time-cell">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">วัน</span>
+        </div>
+        <div class="time-cell">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">ชั่วโมง</span>
+        </div>
+        <div class="time-cell">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">นาที</span>
+        </div>
+        <div class="time-cell">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">วินาที</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Policies Section -->
+  <!-- ===== INTERACTIVE iPhone SECTION (แทนที่มือถือปุ่มกด) ===== -->
+  <section class="iphone-section" id="phone">
+    <div class="container iphone-layout reveal">
+      <div class="iphone-copy">
+        <span class="eyebrow">TUN MESSAGE • INTERACTIVE</span>
+        <h2>ลองสัมผัสประสบการณ์<br /><span class="text-rose">พรรครอม</span> บน iPhone</h2>
+        <p>
+          เราปรับลุคจากมือถือปุ่มกดรุ่นคลาสสิก มาเป็นสมาร์ตโฟนที่ทันสมัย เข้าถึงง่าย
+          ลองกดไอคอนแอปบนหน้าจอ iPhone เพื่อดูนโยบาย ข่าวสารผ่าน <strong>TUN Message</strong>
+          และวันเลือกตั้งได้เลยครับ
+        </p>
+        <div class="iphone-hints">
+          <span class="hint-chip">👆 กดแอปเพื่อเปิดดูข้อมูล</span>
+          <span class="hint-chip">━ กดขีดล่างสุดเพื่อกลับหน้าโฮม</span>
+        </div>
+      </div>
+
+      <!-- กรอบ iPhone -->
+      <div class="iphone-mockup">
+        <div class="iphone-frame">
+          <!-- ปุ่มข้างเครื่อง -->
+          <div class="iphone-btn-side vol-up"></div>
+          <div class="iphone-btn-side vol-down"></div>
+          <div class="iphone-btn-side power"></div>
+
+          <!-- หน้าจอ -->
+          <div class="iphone-screen">
+            <!-- Status Bar & Dynamic Island -->
+            <div class="ios-statusbar">
+              <span class="ios-time" id="iosClock">09:41</span>
+              <div class="dynamic-island">
+                <span class="island-dot"></span>
+                <span class="island-text">@phak_rom.tun</span>
+              </div>
+              <div class="ios-icons">
+                <span>5G</span>
+                <span class="ios-battery"><i></i></span>
+              </div>
+            </div>
+
+            <!-- หน้า Home Screen -->
+            <div class="ios-view active" id="iosHome">
+              <div class="ios-widget">
+                <div class="widget-top">
+                  <img src="logo.png" alt="logo" onerror="this.style.display='none'" />
+                  <div>
+                    <strong>พรรครอม พร้อมรัก</strong>
+                    <span>T.U.N. Student Council</span>
+                  </div>
+                </div>
+                <div class="widget-date">เลือกตั้ง • 20 ม.ค. 2027</div>
+              </div>
+
+              <div class="ios-app-grid">
+                <button class="ios-app" data-app="appPolicies">
+                  <div class="app-icon bg-rose">📋</div>
+                  <span>นโยบาย</span>
+                </button>
+                <button class="ios-app" data-app="appMessage">
+                  <div class="app-icon bg-green">💬</div>
+                  <span>TUN Msg</span>
+                </button>
+                <button class="ios-app" data-app="appVote">
+                  <div class="app-icon bg-blue">🗳️</div>
+                  <span>วันเลือกตั้ง</span>
+                </button>
+                <a class="ios-app" href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener">
+                  <div class="app-icon bg-ig">📷</div>
+                  <span>IG พรรค</span>
+                </a>
+                <button class="ios-app" data-app="appFruitGame">
+                  <div class="app-icon bg-orange">🍉</div>
+                  <span>Fruit Ninja</span>
+                </button>
+              </div>
+
+              <!-- Dock ด้านล่าง -->
+              <div class="ios-dock">
+                <button class="dock-btn" data-app="appPolicies" title="นโยบาย">📋</button>
+                <button class="dock-btn" data-app="appMessage" title="TUN Message">💬</button>
+                <button class="dock-btn" data-app="appVote" title="วันเลือกตั้ง">🗳️</button>
+                <a class="dock-btn" href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" title="Instagram">📷</a>
+              </div>
+            </div>
+
+            <!-- หน้าแอป: นโยบาย -->
+            <div class="ios-view ios-app-page" id="appPolicies">
+              <div class="app-header">
+                <button class="app-back" data-back>‹ กลับ</button>
+                <strong>นโยบาย 7 ข้อ</strong>
+              </div>
+              <div class="app-scroll">
+                <div class="mini-card"><span class="mc-tag gen">ทั่วไป</span> 1. สานต่อนโยบายและการทำงานของรุ่นพี่</div>
+                <div class="mini-card"><span class="mc-tag gen">ทั่วไป</span> 2. ค่ายจิตอาสาและรับบริจาคสิ่งของ</div>
+                <div class="mini-card"><span class="mc-tag gen">ทั่วไป</span> 3. จัดเตรียมกระดาษห่อผ้าอนามัยในห้องน้ำหญิง</div>
+                <div class="mini-card"><span class="mc-tag act">กิจกรรม</span> 4. ศุกร์ เป็น สุข (โฟล์คซอง & กิจกรรมพิเศษ)</div>
+                <div class="mini-card"><span class="mc-tag act">กิจกรรม</span> 5. สานต่อเตรียมโดด หรือกิจกรรมใหญ่ 1 งาน/ปี</div>
+                <div class="mini-card"><span class="mc-tag pr">PR</span> 6. OpenChat ประชาสัมพันธ์ข่าวสาร</div>
+                <div class="mini-card"><span class="mc-tag pr">PR</span> 7. ระบบประชาสัมพันธ์ผ่านแอป TUN Message</div>
+              </div>
+            </div>
+
+            <!-- หน้าแอป: TUN Message -->
+            <div class="ios-view ios-app-page" id="appMessage">
+              <div class="app-header">
+                <button class="app-back" data-back>‹ กลับ</button>
+                <strong>TUN Message</strong>
+              </div>
+              <div class="app-scroll">
+                <div class="msg-bubble in">
+                  <small>สภานักเรียน • 07:45 น.</small>
+                  <p>อรุณสวัสดิ์ชาวเตรียมน้อมฯ 📢 วันศุกร์นี้มีกิจกรรม "ศุกร์ เป็น สุข" โฟล์คซองตอนพักกลางวันนะครับ!</p>
+                </div>
+                <div class="msg-bubble in">
+                  <small>พรรครอม พร้อมรัก • 08:00 น.</small>
+                  <p>อย่าลืมติดตามข่าวสารโรงเรียนผ่าน OpenChat และ TUN Message ได้ทุกวันเลยครับ ❤️</p>
+                </div>
+                <div class="msg-bubble out">
+                  <p>เจอกันวันเลือกตั้ง 20 ม.ค. 2027 นะครับ!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- หน้าแอป: วันเลือกตั้ง -->
+            <div class="ios-view ios-app-page" id="appVote">
+              <div class="app-header">
+                <button class="app-back" data-back>‹ กลับ</button>
+                <strong>วันเลือกตั้ง</strong>
+              </div>
+              <div class="app-scroll vote-ios">
+                <div class="vote-ios-badge">DON'T MISS THE VOTE!!</div>
+                <h3>20 มกราคม 2027</h3>
+                <p>โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า<br />(T.U.N. School)</p>
+                <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="vote-ios-btn">
+                  ติดตาม @phak_rom.tun ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- หน้าแอป: เกม Fruit Ninja -->
+            <div class="ios-view ios-app-page game-page" id="appFruitGame">
+              <div class="app-header game-header">
+                <button class="app-back" data-back id="fnBackBtn">‹ กลับ</button>
+                <strong>Fruit Ninja 🍉</strong>
+                <span class="fn-score-pill">คะแนน: <b id="fnScore">0</b></span>
+              </div>
+
+              <div class="fn-stage" id="fnStage">
+                <canvas id="fnCanvas" width="276" height="470"></canvas>
+
+                <!-- หน้าจอเริ่มเกม / จบเกม -->
+                <div class="fn-overlay" id="fnOverlay">
+                  <div class="fn-overlay-title" id="fnTitle">🍉 Fruit Ninja</div>
+                  <p class="fn-overlay-sub" id="fnSub">ปัดเพื่อฟันผลไม้ หลีกเลี่ยงระเบิด 💣</p>
+                  <div class="fn-best">สูงสุด: <span id="fnBest">0</span></div>
+                  <button class="fn-start-btn" id="fnStartBtn">เริ่มเกม</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Home Indicator Bar (กดเพื่อกลับหน้าหลัก) -->
+            <button class="home-indicator" id="homeIndicator" aria-label="กลับหน้าโฮม"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POLICIES SECTION ===== -->
   <section class="policies" id="policies">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Our Policies</span>
-        <h2>นโยบายพรรค 3 หมวดหลัก</h2>
+        <span class="eyebrow">OUR POLICIES</span>
+        <h2>นโยบายพรรค 3 หมวดหลัก (7 ข้อ)</h2>
         <p>เลือกกรองตามหมวดหมู่ที่สนใจ เพื่อรู้จักแนวทางการทำงานของพรรครอม พร้อมรัก</p>
       </div>
 
@@ -163,7 +336,7 @@
         <button class="tab-btn" data-filter="pr">หมวดประชาสัมพันธ์ <span class="count">2</span></button>
       </div>
 
-      <!-- Bento Policy Grid -->
+      <!-- Policy Grid -->
       <div class="policy-grid" id="policyGrid">
         <article class="policy-card cat-general reveal" data-category="general">
           <div class="card-meta">
@@ -231,11 +404,11 @@
     </div>
   </section>
 
-  <!-- Vote Callout Banner -->
-  <section class="vote-section" id="vote">
+  <!-- ===== CTA BANNER ===== -->
+  <section class="vote-section">
     <div class="container">
       <div class="vote-box reveal">
-        <span class="vote-eyebrow">Save the Date</span>
+        <span class="vote-eyebrow">SAVE THE DATE</span>
         <h2>Don't miss the vote!!</h2>
         <div class="vote-date">20 JANUARY 2027</div>
         <p>อย่าลืมออกมาใช้สิทธิ์เลือกตั้งสภานักเรียน โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า ทุกคะแนนเสียงของคุณคือพลังในการขับเคลื่อนโรงเรียนไปด้วยกัน</p>
@@ -246,7 +419,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -258,6 +431,7 @@
       </div>
       <div class="footer-links">
         <a href="#home">หน้าแรก</a>
+        <a href="#countdown">วันเลือกตั้ง</a>
         <a href="#policies">นโยบาย</a>
         <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener">Instagram</a>
       </div>
