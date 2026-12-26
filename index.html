@@ -3,24 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>นโยบายพรรค @phak_rom.tun | เลือกตั้งสภานักเรียน T.U.N. 2027</title>
-  <!-- ฟอนต์ภาษาไทย Kanit จาก Google Fonts -->
+  <title>พรรค @phak_rom.tun | เลือกตั้งสภานักเรียน T.U.N. 2027</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- ฟอนต์ภาษาไทย Kanit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #1d4e89;       /* สีน้ำเงินหลัก */
-      --primary-dark: #102a43;  /* สีกรมท่าเข้ม */
-      --accent: #3b82f6;        /* สีฟ้าสว่าง */
-      --accent-warm: #f59e0b;   /* สีเหลืองทองสำหรับไฮไลท์ */
-      --bg: #f8fafc;            /* สีพื้นหลังอ่อน */
-      --surface: #ffffff;       /* สีการ์ด */
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --navy: #0b1120;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(148, 163, 184, 0.25);
+
+      /* สีประจำหมวดหมู่ */
+      --cat-gen: #10b981;
+      --cat-gen-bg: #ecfdf5;
+      --cat-act: #3b82f6;
+      --cat-act-bg: #eff6ff;
+      --cat-pr: #f97316;
+      --cat-pr-bg: #fff7ed;
+
+      --radius: 22px;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -37,8 +51,20 @@
       font-family: 'Kanit', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+    }
+
+    /* ===== Scroll Progress Bar ===== */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #f59e0b);
+      z-index: 2000;
+      transition: width 0.1s linear;
     }
 
     /* ===== Navbar ===== */
@@ -47,141 +73,229 @@
       top: 0;
       left: 0;
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
       z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      transition: all 0.3s ease;
     }
 
-    .nav-container {
-      max-width: 1120px;
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #ffffff;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--primary-dark);
-      text-decoration: none;
+      transition: color 0.3s;
     }
 
-    .logo-badge {
-      background: var(--primary);
-      color: #fff;
-      padding: 0.2rem 0.6rem;
+    .navbar.scrolled .brand {
+      color: var(--navy);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      background: rgba(245, 158, 11, 0.9);
+      color: #0f172a;
+      letter-spacing: 0.5px;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.75rem;
+      align-items: center;
+      gap: 2rem;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--text);
+      color: rgba(255, 255, 255, 0.9);
       font-weight: 500;
+      font-size: 0.98rem;
       transition: color 0.2s;
     }
 
+    .navbar.scrolled .nav-links a {
+      color: var(--text);
+    }
+
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--accent) !important;
+    }
+
+    .nav-cta {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.45rem 1.15rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .navbar.scrolled .nav-cta {
+      background: var(--navy);
+      color: #fff !important;
+      border-color: var(--navy);
     }
 
     .menu-btn {
       display: none;
-      background: none;
-      border: none;
-      font-size: 1.6rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1.35rem;
       cursor: pointer;
-      color: var(--primary-dark);
+    }
+
+    .navbar.scrolled .menu-btn {
+      background: #f1f5f9;
+      border-color: var(--border);
+      color: var(--navy);
     }
 
     /* ===== Hero Section ===== */
     .hero {
-      padding: 7.5rem 1.25rem 4.5rem;
-      background: linear-gradient(135deg, #0f294a 0%, #1d4e89 55%, #2563eb 100%);
+      position: relative;
+      padding: 7.5rem 1.25rem 5.5rem;
+      background: radial-gradient(circle at 15% 20%, #2563eb 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #0ea5e9 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, #1e3a8a 0%, #0b1120 100%);
       color: #ffffff;
       text-align: center;
-      position: relative;
       overflow: hidden;
     }
 
-    .hero::before {
-      content: "";
+    .hero-blob {
       position: absolute;
-      width: 420px;
-      height: 420px;
-      background: rgba(255, 255, 255, 0.06);
       border-radius: 50%;
-      top: -120px;
-      right: -100px;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: float 10s ease-in-out infinite alternate;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      background: rgba(245, 158, 11, 0.14);
-      border-radius: 50%;
-      bottom: -100px;
+    .blob-1 {
+      width: 340px;
+      height: 340px;
+      background: #38bdf8;
+      top: -80px;
       left: -80px;
     }
 
-    .hero-content {
-      max-width: 820px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      background: #f59e0b;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -5s;
     }
 
-    .school-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.35rem 1rem;
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.08); }
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-logo-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(245,158,11,0.85));
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .hero-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1.1rem;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
       font-size: 0.9rem;
-      font-weight: 400;
       margin-bottom: 1.25rem;
-      letter-spacing: 0.4px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.3rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.5px;
     }
 
-    .hero h1 span {
-      color: #fde047;
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .hero p {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: #e2e8f0;
-      margin-bottom: 2rem;
+    .hero-sub {
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+      color: #dbeafe;
       font-weight: 300;
+      max-width: 640px;
+      margin: 0 auto 2.2rem;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
     }
 
     .btn {
@@ -189,45 +303,74 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.8rem 1.75rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 999px;
+      font-family: inherit;
       font-weight: 600;
       font-size: 1rem;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: all 0.25s ease;
       cursor: pointer;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--accent-warm);
+    .btn-accent {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
       color: #0f172a;
-      box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 24px -6px var(--accent-glow);
     }
 
-    .btn-outline {
+    .btn-accent:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px -6px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-glass {
       background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
     }
 
-    /* Countdown */
-    .countdown-box {
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      max-width: 560px;
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+    }
+
+    /* Countdown Glass Card */
+    .countdown-card {
+      max-width: 600px;
       margin: 0 auto;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 1.4rem 1.5rem 1.6rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
     }
 
-    .countdown-label {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 0.75rem;
+    .countdown-title {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     .countdown-grid {
@@ -236,246 +379,359 @@
       gap: 0.75rem;
     }
 
-    .time-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 0.65rem 0.4rem;
+    .time-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 0.85rem 0.35rem;
     }
 
     .time-num {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
       display: block;
-      font-size: clamp(1.4rem, 4vw, 2rem);
-      font-weight: 700;
+      font-size: clamp(1.5rem, 4.2vw, 2.2rem);
+      font-weight: 800;
       color: #fff;
       line-height: 1.1;
     }
 
-    .time-unit {
+    .time-label {
       font-size: 0.8rem;
       color: #cbd5e1;
     }
 
-    /* ===== Sections ===== */
+    /* ===== Stats Strip ===== */
+    .stats-wrap {
+      max-width: 980px;
+      margin: -2.4rem auto 0;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.4rem 1rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Section Base ===== */
     section {
-      padding: 4.5rem 1.25rem;
+      padding: 5rem 1.25rem;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
-    .section-header {
+    .sec-head {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.75rem;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-      color: var(--primary-dark);
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      background: #dbeafe;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      color: var(--navy);
+      font-weight: 700;
       margin-bottom: 0.5rem;
     }
 
-    .section-header p {
+    .sec-head p {
       color: var(--text-muted);
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
-    /* ===== Filter Tabs ===== */
-    .filter-tabs {
+    /* ===== Filter Pills ===== */
+    .filter-bar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2.25rem;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
     }
 
     .tab-btn {
       font-family: inherit;
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
       font-size: 0.95rem;
       font-weight: 500;
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
 
     .tab-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--primary-light);
       color: var(--primary);
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 78, 137, 0.25);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.35);
     }
 
-    /* ===== Policy Cards Grid ===== */
+    /* ===== Policy Cards ===== */
     .policy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.6rem;
     }
 
     .policy-card {
       background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+      padding: 1.9rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
+    .policy-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+    }
+
+    .policy-card.cat-general::before { background: var(--cat-gen); }
+    .policy-card.cat-activity::before { background: var(--cat-act); }
+    .policy-card.cat-pr::before { background: var(--cat-pr); }
+
     .policy-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.12);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
     }
 
     .policy-card.hidden {
       display: none;
     }
 
-    .card-top {
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .policy-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .num-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
       color: #fff;
     }
 
-    .cat-general .policy-num { background: #16a34a; }
-    .cat-activity .policy-num { background: #2563eb; }
-    .cat-pr .policy-num { background: #ea580c; }
+    .cat-general .num-badge { background: linear-gradient(135deg, #34d399, #059669); }
+    .cat-activity .num-badge { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .cat-pr .num-badge { background: linear-gradient(135deg, #fb923c, #ea580c); }
 
-    .cat-badge {
+    .cat-tag {
       font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0.25rem 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
     }
 
-    .cat-general .cat-badge { background: #dcfce7; color: #166534; }
-    .cat-activity .cat-badge { background: #dbeafe; color: #1e40af; }
-    .cat-pr .cat-badge { background: #ffedd5; color: #9a3412; }
+    .cat-general .cat-tag { background: var(--cat-gen-bg); color: #047857; }
+    .cat-activity .cat-tag { background: var(--cat-act-bg); color: #1d4ed8; }
+    .cat-pr .cat-tag { background: var(--cat-pr-bg); color: #c2410c; }
 
     .policy-card h3 {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
       line-height: 1.4;
     }
 
     .policy-card p {
-      font-size: 0.95rem;
       color: var(--text-muted);
+      font-size: 0.96rem;
     }
 
-    /* ===== Election Info Banner ===== */
-    .vote-banner {
-      background: linear-gradient(135deg, #102a43, #1d4e89);
-      color: #fff;
-      border-radius: 24px;
-      padding: 3rem 2rem;
+    /* ===== Scroll Reveal Animation ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Vote Banner ===== */
+    .vote-card {
+      background: radial-gradient(circle at top right, #2563eb, #0f172a 65%);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 3.5rem 2rem;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
     }
 
-    .vote-banner h2 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
+    .vote-card h2 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      font-weight: 800;
       margin-bottom: 0.75rem;
     }
 
-    .vote-banner .date-pill {
+    .date-chip {
       display: inline-block;
-      background: var(--accent-warm);
+      background: linear-gradient(135deg, #fde047, #f59e0b);
       color: #0f172a;
-      font-weight: 700;
-      font-size: 1.25rem;
-      padding: 0.45rem 1.5rem;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      padding: 0.5rem 1.8rem;
       border-radius: 999px;
-      margin: 0.75rem 0 1.25rem;
+      margin: 0.5rem 0 1.4rem;
+      letter-spacing: 0.6px;
     }
 
-    .vote-banner p {
-      color: #dbeafe;
-      max-width: 580px;
-      margin: 0 auto 1.5rem;
-    }
-
-    /* ===== Footer / Contact ===== */
-    footer {
-      background: #0f172a;
+    .vote-card p {
       color: #cbd5e1;
-      padding: 3rem 1.25rem 2rem;
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 3.5rem 1.25rem 2rem;
       text-align: center;
     }
 
-    .footer-socials {
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .footer-brand span {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .social-row {
       display: flex;
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
-      margin: 1.25rem 0 2rem;
+      margin: 1.25rem 0 2.25rem;
     }
 
-    .social-link {
+    .social-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.6rem 1.25rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       text-decoration: none;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background 0.2s;
+      font-weight: 500;
+      transition: all 0.25s ease;
     }
 
-    .social-link:hover {
-      background: var(--accent);
+    .social-btn:hover {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      border-color: transparent;
+      transform: translateY(-2px);
     }
 
     .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      max-width: 1140px;
+      margin: 0 auto;
       font-size: 0.85rem;
       color: #64748b;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 1.25rem;
-      max-width: 1120px;
-      margin: 0 auto;
     }
 
-    /* ===== Mobile Responsive ===== */
+    /* ===== Responsive ===== */
     @media (max-width: 768px) {
       .menu-btn {
-        display: block;
+        display: grid;
+        place-items: center;
       }
 
       .nav-links {
         position: absolute;
         top: 100%;
-        left: 0;
-        width: 100%;
-        background: #fff;
+        left: 1rem;
+        right: 1rem;
+        margin-top: 0.5rem;
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 0.75rem;
         flex-direction: column;
-        gap: 0;
-        border-bottom: 1px solid var(--border);
+        gap: 0.25rem;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
         display: none;
       }
 
@@ -484,156 +740,201 @@
       }
 
       .nav-links a {
-        display: block;
-        padding: 1rem 1.5rem;
-        border-top: 1px solid var(--border);
+        color: var(--navy) !important;
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+      }
+
+      .nav-links a:hover {
+        background: #f1f5f9;
+      }
+
+      .nav-cta {
+        background: var(--navy);
+        color: #fff !important;
       }
 
       .countdown-grid {
-        gap: 0.4rem;
+        gap: 0.45rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
       }
     }
   </style>
 </head>
 <body>
 
+  <div class="progress-bar" id="progressBar"></div>
+
   <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#home" class="logo">
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <img src="logo.png" alt="โลโก้พรรค @phak_rom.tun" class="brand-logo" onerror="this.style.display='none'" />
         <span>@phak_rom.tun</span>
-        <span class="logo-badge">T.U.N.</span>
+        <span class="brand-tag">T.U.N.</span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">หน้าแรก</a></li>
-        <li><a href="#policies">นโยบายทั้ง 7 ข้อ</a></li>
+        <li><a href="#policies">นโยบาย 7 ข้อ</a></li>
         <li><a href="#vote">วันเลือกตั้ง</a></li>
-        <li><a href="#contact">ติดต่อเรา</a></li>
+        <li><a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="nav-cta">ติดตาม IG</a></li>
       </ul>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <header class="hero" id="home">
-    <div class="hero-content">
-      <div class="school-tag">📍 โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า (T.U.N. School)</div>
-      <h1>นโยบายพรรค <span>@phak_rom.tun</span></h1>
-      <p>พร้อมสานต่อกิจกรรมดีๆ สร้างความสุขทุกวันศุกร์ และยกระดับการสื่อสารเพื่อชาวเตรียมน้อมฯ ทุกคน</p>
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
 
-      <div class="hero-actions">
-        <a href="#policies" class="btn btn-primary">ดูนโยบายทั้งหมด (7 ข้อ)</a>
-        <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-outline">ติดตาม IG พรรค</a>
+    <div class="hero-inner">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="โลโก้พรรค @phak_rom.tun" class="hero-logo" onerror="this.parentElement.style.display='none'" />
       </div>
 
-      <!-- Countdown Timer -->
-      <div class="countdown-box">
-        <div class="countdown-label">นับถอยหลังสู่วันเลือกตั้ง • 20 มกราคม 2027 (Don't miss the vote!!)</div>
+      <div class="pill-badge">📍 โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า (T.U.N. School)</div>
+      <h1>นโยบายพรรค <span class="highlight">@phak_rom.tun</span></h1>
+      <p class="hero-sub">พร้อมสานต่อสิ่งดีๆ สร้างความสุขทุกวันศุกร์ และยกระดับการสื่อสารเพื่อชาวเตรียมน้อมฯ ทุกคน</p>
+
+      <div class="hero-btns">
+        <a href="#policies" class="btn btn-accent">ดูนโยบายทั้ง 7 ข้อ ↓</a>
+        <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-glass">ติดตาม @phak_rom.tun</a>
+      </div>
+
+      <div class="countdown-card">
+        <div class="countdown-title">
+          <span class="live-dot"></span>
+          <span>นับถอยหลังสู่วันเลือกตั้ง • 20 มกราคม 2027</span>
+        </div>
         <div class="countdown-grid">
-          <div class="time-card">
+          <div class="time-box">
             <span class="time-num" id="days">00</span>
-            <span class="time-unit">วัน</span>
+            <span class="time-label">วัน</span>
           </div>
-          <div class="time-card">
+          <div class="time-box">
             <span class="time-num" id="hours">00</span>
-            <span class="time-unit">ชั่วโมง</span>
+            <span class="time-label">ชั่วโมง</span>
           </div>
-          <div class="time-card">
+          <div class="time-box">
             <span class="time-num" id="minutes">00</span>
-            <span class="time-unit">นาที</span>
+            <span class="time-label">นาที</span>
           </div>
-          <div class="time-card">
+          <div class="time-box">
             <span class="time-num" id="seconds">00</span>
-            <span class="time-unit">วินาที</span>
+            <span class="time-label">วินาที</span>
           </div>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Quick Stats Strip -->
+  <div class="stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <strong>7 นโยบาย</strong>
+        <span>ออกแบบเพื่อนักเรียนทุกคน</span>
+      </div>
+      <div class="stat-item">
+        <strong>3 หมวดหลัก</strong>
+        <span>ทั่วไป • กิจกรรม • ประชาสัมพันธ์</span>
+      </div>
+      <div class="stat-item">
+        <strong>20 ม.ค. 2027</strong>
+        <span>Don't miss the vote!!</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Policies Section -->
   <section id="policies">
     <div class="container">
-      <div class="section-header">
+      <div class="sec-head reveal">
+        <span class="sec-kicker">Our Policies</span>
         <h2>นโยบายพรรค 3 หมวดหลัก</h2>
         <p>เลือกกดดูตามหมวดหมู่ที่สนใจ เพื่อรู้จักแนวทางการทำงานของเราให้มากขึ้น</p>
       </div>
 
-      <!-- Filter Tabs -->
-      <div class="filter-tabs" role="tablist">
+      <div class="filter-bar reveal">
         <button class="tab-btn active" data-filter="all">ทั้งหมด (7)</button>
         <button class="tab-btn" data-filter="general">หมวดทั่วไป (3)</button>
         <button class="tab-btn" data-filter="activity">หมวดกิจกรรม (2)</button>
         <button class="tab-btn" data-filter="pr">หมวดประชาสัมพันธ์ (2)</button>
       </div>
 
-      <!-- Policy Grid -->
       <div class="policy-grid" id="policyGrid">
         <!-- ข้อ 1 -->
-        <article class="policy-card cat-general" data-category="general">
-          <div class="card-top">
-            <div class="policy-num">1</div>
-            <span class="cat-badge">หมวดทั่วไป</span>
+        <article class="policy-card cat-general reveal" data-category="general">
+          <div class="card-header">
+            <div class="num-badge">01</div>
+            <span class="cat-tag">หมวดทั่วไป</span>
           </div>
           <h3>สานต่อนโยบาย และการทำงานของรุ่นพี่</h3>
           <p>สานต่อนโยบายที่ดีและโครงการเดิมของสภานักเรียนรุ่นพี่ เช่น การจัดกิจกรรมในวันสำคัญต่างๆ ให้ดียิ่งขึ้น</p>
         </article>
 
         <!-- ข้อ 2 -->
-        <article class="policy-card cat-general" data-category="general">
-          <div class="card-top">
-            <div class="policy-num">2</div>
-            <span class="cat-badge">หมวดทั่วไป</span>
+        <article class="policy-card cat-general reveal" data-category="general">
+          <div class="card-header">
+            <div class="num-badge">02</div>
+            <span class="cat-tag">หมวดทั่วไป</span>
           </div>
           <h3>ค่ายจิตอาสาและรับบริจาคสิ่งของ</h3>
           <p>จัดกิจกรรมค่ายจิตอาสาและเปิดรับบริจาคสิ่งของที่จำเป็น เช่น อุปกรณ์การเรียน หรือหนังสือต่างๆ เพื่อแบ่งปันสู่สังคม</p>
         </article>
 
         <!-- ข้อ 3 -->
-        <article class="policy-card cat-general" data-category="general">
-          <div class="card-top">
-            <div class="policy-num">3</div>
-            <span class="cat-badge">หมวดทั่วไป</span>
+        <article class="policy-card cat-general reveal" data-category="general">
+          <div class="card-header">
+            <div class="num-badge">03</div>
+            <span class="cat-tag">หมวดทั่วไป</span>
           </div>
           <h3>จัดเตรียมกระดาษห่อผ้าอนามัยในห้องน้ำหญิง</h3>
           <p>เพิ่มความสะดวกและดูแลสุขอนามัยให้นักเรียนหญิง ด้วยการจัดเตรียมกระดาษห่อผ้าอนามัยไว้ประจำห้องน้ำหญิง</p>
         </article>
 
         <!-- ข้อ 4 -->
-        <article class="policy-card cat-activity" data-category="activity">
-          <div class="card-top">
-            <div class="policy-num">4</div>
-            <span class="cat-badge">หมวดกิจกรรม</span>
+        <article class="policy-card cat-activity reveal" data-category="activity">
+          <div class="card-header">
+            <div class="num-badge">04</div>
+            <span class="cat-tag">หมวดกิจกรรม</span>
           </div>
           <h3>ศุกร์ เป็น สุข</h3>
           <p>จัดกิจกรรมสร้างสีสันและความผ่อนคลายในทุกๆ วันศุกร์ เช่น โฟล์คซอง และกิจกรรมพิเศษ 1 กิจกรรมในแต่ละเดือน</p>
         </article>
 
         <!-- ข้อ 5 -->
-        <article class="policy-card cat-activity" data-category="activity">
-          <div class="card-top">
-            <div class="policy-num">5</div>
-            <span class="cat-badge">หมวดกิจกรรม</span>
+        <article class="policy-card cat-activity reveal" data-category="activity">
+          <div class="card-header">
+            <div class="num-badge">05</div>
+            <span class="cat-tag">หมวดกิจกรรม</span>
           </div>
           <h3>สานต่อเตรียมโดด หรือกิจกรรมใหญ่</h3>
           <p>สานต่อกิจกรรม "เตรียมโดด" หรือจัดกิจกรรมใหญ่ประจำปี อย่างน้อย 1 กิจกรรม ต่อ 1 ปีการศึกษา</p>
         </article>
 
         <!-- ข้อ 6 -->
-        <article class="policy-card cat-pr" data-category="pr">
-          <div class="card-top">
-            <div class="policy-num">6</div>
-            <span class="cat-badge">หมวดประชาสัมพันธ์</span>
+        <article class="policy-card cat-pr reveal" data-category="pr">
+          <div class="card-header">
+            <div class="num-badge">06</div>
+            <span class="cat-tag">หมวดประชาสัมพันธ์</span>
           </div>
           <h3>OpenChat ประชาสัมพันธ์ข่าวสาร</h3>
           <p>เปิดช่องทาง LINE OpenChat สำหรับแจ้งข่าวสาร ประกาศสำคัญ และกิจกรรมต่างๆ ของโรงเรียนให้เข้าถึงได้ง่ายและรวดเร็ว</p>
         </article>
 
         <!-- ข้อ 7 -->
-        <article class="policy-card cat-pr" data-category="pr">
-          <div class="card-top">
-            <div class="policy-num">7</div>
-            <span class="cat-badge">หมวดประชาสัมพันธ์</span>
+        <article class="policy-card cat-pr reveal" data-category="pr">
+          <div class="card-header">
+            <div class="num-badge">07</div>
+            <span class="cat-tag">หมวดประชาสัมพันธ์</span>
           </div>
           <h3>ระบบประชาสัมพันธ์ผ่านแอป TUN Message</h3>
           <p>จัดทำระบบประชาสัมพันธ์ข่าวสารในการเข้าแถวแต่ละวัน และอัปเดตข้อมูลสำคัญผ่านแอปพลิเคชัน TUN Message</p>
@@ -645,30 +946,45 @@
   <!-- Election Callout -->
   <section id="vote" style="padding-top: 0;">
     <div class="container">
-      <div class="vote-banner">
+      <div class="vote-card reveal">
         <h2>Don't miss the vote!!</h2>
-        <div class="date-pill">20 JANUARY 2027</div>
+        <div class="date-chip">20 JANUARY 2027</div>
         <p>อย่าลืมออกมาใช้สิทธิ์เลือกตั้งสภานักเรียน โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า ทุกคะแนนเสียงของคุณคือพลังในการขับเคลื่อนโรงเรียนไปด้วยกัน</p>
-        <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-primary">ติดตามความเคลื่อนไหว @phak_rom.tun</a>
+        <a href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener" class="btn btn-accent">ติดตามความเคลื่อนไหว @phak_rom.tun</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer id="contact">
-    <h3>ติดต่อเรา (Contact Us)</h3>
-    <div class="footer-socials">
-      <a class="social-link" href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener">
-        📷 IG: @phak_rom.tun
+  <footer>
+    <div class="footer-brand">
+      <img src="logo.png" alt="logo" class="footer-logo" onerror="this.style.display='none'" />
+      <span>@phak_rom.tun</span>
+    </div>
+    <p>โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า (Triamudomsuksanomklao School)</p>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.instagram.com/phak_rom.tun" target="_blank" rel="noopener">
+        📷 Instagram: @phak_rom.tun
       </a>
     </div>
     <div class="copyright">
-      © 2027 พรรค @phak_rom.tun | Triamudomsuksanomklao School (T.U.N.)
+      © 2027 พรรค @phak_rom.tun • All rights reserved.
     </div>
   </footer>
 
   <script>
-    // 1. Mobile Menu Toggle
+    // 1. Scroll Progress Bar & Navbar Effect
+    const navbar = document.getElementById('navbar');
+    const progressBar = document.getElementById('progressBar');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      navbar.classList.toggle('scrolled', scrollTop > 40);
+    });
+
+    // 2. Mobile Menu Toggle
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
 
@@ -677,7 +993,6 @@
       menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
     });
 
-    // ปิดเมนูเมื่อกดลิงก์บนมือถือ
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -685,7 +1000,7 @@
       });
     });
 
-    // 2. Policy Category Filter
+    // 3. Policy Category Filter
     const tabBtns = document.querySelectorAll('.tab-btn');
     const policyCards = document.querySelectorAll('.policy-card');
 
@@ -696,39 +1011,40 @@
 
         const filter = btn.dataset.filter;
         policyCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+          if (match) card.classList.add('visible');
         });
       });
     });
 
-    // 3. Countdown Timer to 20 January 2027 (08:00 AM ICT)
+    // 4. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 5. Countdown Timer to 20 January 2027 (08:00 ICT)
     const electionDate = new Date('2027-01-20T08:00:00+07:00').getTime();
 
     function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = electionDate - now;
-
+      const diff = electionDate - Date.now();
       if (diff <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
+        ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
         return;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
 
     updateCountdown();
