@@ -295,7 +295,7 @@ if (fnCanvas && fnCtx) {
     fnOverlay.classList.add('hidden');
     clearInterval(spawnTimer);
     spawnFruit();
-    spawnTimer = setInterval(spawnFruit, 2000); // ปล่อยผลไม้ทุก 1.35 วินาที
+    spawnTimer = setInterval(spawnFruit, 1500); // ปล่อยผลไม้ทุก 1.35 วินาที
     if (!animId) loop();
   }
 
