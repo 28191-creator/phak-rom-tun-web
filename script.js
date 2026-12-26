@@ -200,7 +200,7 @@ if (homeIndicator && iosHome) {
   homeIndicator.addEventListener('click', () => openIosApp('iosHome'));
 }
 
-// 8. Mini-Game: Fruit Ninja inside iPhone (ปรับความเร็วให้ช้าลง ฟันง่ายขึ้น)
+// 8. Mini-Game: Fruit Ninja inside iPhone (สุ่ม 1-4 ลูก + Delta Time ความเร็วเท่ากันทุกจอ)
 const fnCanvas = document.getElementById('fnCanvas');
 const fnCtx = fnCanvas ? fnCanvas.getContext('2d') : null;
 const fnScoreEl = document.getElementById('fnScore');
@@ -222,6 +222,7 @@ if (fnCanvas && fnCtx) {
   let isSlicing = false;
   let animId = null;
   let spawnTimer = null;
+  let lastTime = 0;
 
   fnBestEl.textContent = best;
 
@@ -240,10 +241,9 @@ if (fnCanvas && fnCtx) {
     const count = Math.floor(Math.random() * 4) + 1;
 
     for (let i = 0; i < count; i++) {
-      // โอกาสออกระเบิด 16% (และถ้ามีลูกอื่นในรอบเดียวกันจะไม่ให้ระเบิดออกถี่เกินไป)
       const isBomb = Math.random() < 0.16;
       const x = 40 + Math.random() * (fnCanvas.width - 80);
-      const y = fnCanvas.height + 30 + (i * 15); // เหลื่อมความสูงนิดหน่อยไม่ให้ซ้อนกันเป๊ะ
+      const y = fnCanvas.height + 30 + (i * 15);
       const vx = (fnCanvas.width / 2 - x) * 0.008 + (Math.random() - 0.5) * 1.1;
       const vy = -(7.6 + Math.random() * 1.8);
 
@@ -295,8 +295,9 @@ if (fnCanvas && fnCtx) {
     fnOverlay.classList.add('hidden');
     clearInterval(spawnTimer);
     spawnFruit();
-    spawnTimer = setInterval(spawnFruit, 500); // ปล่อยผลไม้ทุก 1.35 วินาที
-    if (!animId) loop();
+    spawnTimer = setInterval(spawnFruit, 500);
+    lastTime = performance.now();
+    if (!animId) animId = requestAnimationFrame(loop);
   }
 
   function stopGameIfClosed() {
@@ -351,7 +352,11 @@ if (fnCanvas && fnCtx) {
   if (fnBackBtn) fnBackBtn.addEventListener('click', stopGameIfClosed);
   if (homeIndicator) homeIndicator.addEventListener('click', stopGameIfClosed);
 
-  function loop() {
+  function loop(now = performance.now()) {
+    // คำนวณตัวคูณเวลาเทียบกับฐาน 60fps (จำกัดไม่เกิน 3 กันเฟรมกระโดดตอนสลับแท็บ)
+    const dt = Math.min((now - lastTime) / (1000 / 60), 3);
+    lastTime = now;
+
     fnCtx.clearRect(0, 0, fnCanvas.width, fnCanvas.height);
 
     // วาดผลไม้ & ระเบิด
@@ -361,18 +366,18 @@ if (fnCanvas && fnCtx) {
 
     fruits.forEach(f => {
       if (f.sliced) return;
-      f.x += f.vx;
-      f.y += f.vy;
-      f.vy += 0.1; // ลดแรงโน้มถ่วงให้ลอยช้าลง
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.vy += 0.1 * dt; // ปรับแรงโน้มถ่วงให้เท่ากันทุกหน้าจอ
       fnCtx.fillText(f.emoji, f.x, f.y);
     });
     fruits = fruits.filter(f => !f.sliced && f.y < fnCanvas.height + 60);
 
     // วาดเอฟเฟกต์กระจาย
     particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.life -= 0.04;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= 0.04 * dt;
       fnCtx.globalAlpha = Math.max(0, p.life);
       fnCtx.fillStyle = p.color;
       fnCtx.beginPath();
@@ -396,7 +401,7 @@ if (fnCanvas && fnCtx) {
         fnCtx.stroke();
       }
     }
-    trail.forEach(t => { t.life -= 0.09; });
+    trail.forEach(t => { t.life -= 0.09 * dt; });
     trail = trail.filter(t => t.life > 0);
 
     animId = requestAnimationFrame(loop);
