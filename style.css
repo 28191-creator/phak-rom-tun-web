@@ -1277,11 +1277,15 @@ body {
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 860px) {
-  .iphone-layout {
-    grid-template-columns: 1fr;
-    text-align: center;
+/* ย่อขนาดบนมือถือให้พอดี แต่ยังเห็นดาวชัดเจน */
+@media (max-width: 768px) {
+  .bg-el {
+    opacity: 0.8; /* เพิ่มจาก 0.15 เป็น 0.42 ให้เห็นชัดขึ้น */
   }
+  .el-1, .el-5, .el-7 { width: 105px; }
+  .el-2, .el-3, .el-6, .el-8 { width: 145px; }
+  .el-4 { width: 110px; }
+}
 
   .iphone-copy p {
     margin-left: auto;
