@@ -1362,3 +1362,52 @@ body {
     min-width: unset;
   }
 }
+
+/* ===== Background Chrome Elements (ฝังในพื้นหลัง 8 จุด) ===== */
+.countdown-strip,
+.iphone-section,
+.policies,
+.vote-section {
+  position: relative;
+  overflow: hidden; /* ตัดส่วนที่ล้นขอบ Section ออก ไม่ให้เกิดแถบเลื่อนซ้ายขวา */
+}
+
+/* ดันเนื้อหาทั้งหมดขึ้นมาอยู่ด้านหน้าของตกแต่ง */
+.countdown-strip .container,
+.iphone-section .container,
+.policies .container,
+.vote-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-el {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.22; /* ปรับความชัดให้กลมกลืนเป็นพื้นหลัง */
+  filter: drop-shadow(0 0 24px rgba(226, 232, 240, 0.25))
+          drop-shadow(0 0 36px rgba(225, 29, 72, 0.2));
+}
+
+/* ตำแหน่งและขนาดทั้ง 8 จุด */
+.el-1 { width: 140px; top: -30px; left: -20px; transform: rotate(-18deg); }
+.el-2 { width: 180px; bottom: -55px; right: 4%; transform: rotate(22deg); opacity: 0.18; }
+
+.el-3 { width: 220px; top: 8%; left: -60px; transform: rotate(-15deg); opacity: 0.24; }
+.el-4 { width: 150px; bottom: 10%; right: 6%; transform: rotate(28deg); opacity: 0.28; }
+
+.el-5 { width: 170px; top: 6%; right: -35px; transform: rotate(16deg); opacity: 0.2; }
+.el-6 { width: 240px; top: 45%; left: -75px; transform: rotate(-25deg); opacity: 0.16; }
+.el-7 { width: 120px; bottom: 6%; right: 12%; transform: rotate(35deg); opacity: 0.24; }
+
+.el-8 { width: 200px; top: -35px; right: -45px; transform: rotate(18deg); opacity: 0.2; }
+
+/* ย่อขนาดบนมือถือให้พอดี ไม่รกจอ */
+@media (max-width: 768px) {
+  .bg-el { opacity: 0.15; }
+  .el-1, .el-5, .el-7 { width: 95px; }
+  .el-2, .el-3, .el-6, .el-8 { width: 130px; }
+  .el-4 { width: 100px; }
+}
